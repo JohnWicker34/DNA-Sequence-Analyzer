@@ -1,0 +1,125 @@
+1. Start
+2. Create a dictionary countBases with A, C, G, T set to ZERO
+3. Create an empty dictionary DNA_SEQUENCES
+4. Create an empty list ids
+5. Create an empty list seqs
+6. Create an empty set old_ids
+7. Open data.csv for reading
+8. Go through each line in the file
+      Remove extra spaces
+      If the line is empty, skip it
+      Split the line using a comma
+      If there are less than 2 values, skip the line
+      Get the ID and sequence
+      If both are not empty
+          Add ID to ids
+          Add sequence to seqs
+          Store ID and sequence in DNA_SEQUENCES
+          Add ID to old_ids
+9. Display the menu with 11 options
+10. Ask the user for a choice
+11. Try to convert choice to an integer
+       If unsuccessful
+           Display "CHOICE MUST BE A NUMBER!"
+           GOTO 10
+12. Check if choice = 1?
+       Create a DNASequence object
+       Set its ID and sequence to empty strings
+       Ask for ID
+       While ID already exists
+           Ask for another ID
+       Add ID to ids
+       Store ID in the object
+       Ask for DNA sequence
+       Add sequence to seqs
+       Store sequence in the object
+       Count A, C, G, T
+       Store counts in countBases
+       Store IDs and sequences in DNA_SEQUENCES
+       GOTO 10
+13. Otherwise, check if choice = 2?
+       Ask for DNA sequence
+       Create an empty list all_ids
+       Go through DNA_SEQUENCES
+       If the sequences match
+           Add ID to all_ids
+       Repeat until all sequences are checked
+       If all_ids is empty
+           Display "No IDs found"
+       Otherwise
+           Display all matching IDs
+       GOTO 10
+14. Otherwise, check if choice = 3?
+       Ask for ID
+       While ID does not exist
+           Ask for another ID
+       Display its DNA sequence
+       GOTO 10
+15. Otherwise, check if choice = 4?
+       Ask for one or more IDs
+       Split the IDs into a list
+       For each ID
+           While ID does not exist
+               Ask for another ID
+           GC = count of G + count of C
+           Percentage = 100 * GC / length of sequence
+           Display GC percentage
+       GOTO 10
+16. Otherwise, check if choice = 5?
+       Ask for ID
+       Get its DNA sequence
+       Create an empty string complement
+       Go through each letter in the sequence
+           If letter = A, add T
+           If letter = T, add A
+           If letter = G, add C
+           If letter = C, add G
+       Reverse the complement
+       Display the result
+       GOTO 10
+17. Otherwise, check if choice = 6?
+       Ask for ID
+       Ask for pattern
+       While ID does not exist
+           Ask for another ID
+       Get its DNA sequence
+       Convert sequence and pattern to uppercase
+       Create an empty list positions
+       Set i to ZERO
+       Compare pattern with sequence starting at i
+       If they match, add i to positions
+       Add ONE to i
+       Repeat until all possible positions are checked
+       Display positions
+       GOTO 10
+18. Otherwise, check if choice = 7?
+       Go through DNA_SEQUENCES
+       Display each ID and its sequence
+       GOTO 10
+19. Otherwise, check if choice = 8?
+       Go through ids
+       Display all IDs
+       GOTO 10
+20. Otherwise, check if choice = 9?
+       Go through seqs
+       Display all sequences
+       GOTO 10
+21. Otherwise, check if choice = 10?
+       GOTO 9
+22. Otherwise, check if choice = 11?
+       Display "Saving into data.csv"
+       Open data.csv in append mode
+       Go through DNA_SEQUENCES
+       Check if ID is not in old_ids?
+           Write ID and sequence into the file
+           Add ID to old_ids
+       Repeat until all sequences are checked
+       Close the file
+       Display "Done saving!"
+       Display "Goodbye!"
+       GOTO 24
+23. Otherwise
+       Display "You cheeky!"
+       GOTO 10
+
+24. Stop
