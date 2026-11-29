@@ -2,10 +2,10 @@ from seq import DNASequence as seq
 from seq import makeNewDNA
 from seq import findSeq
 from seq import findId
+from seq import findPattern
 from seq import getGCpercentage
 from seq import reverseComplement
-from seq import promptChoice 
-
+from seq import promptChoice
 
 
 def printInstructions():
@@ -36,7 +36,7 @@ while True:
 
             if all_ids:
                 for i in range(len(all_ids)):
-                    print(f"ID {i+1}: {seq.ids[i]}") 
+                    print(f"ID {i+1}: {all_ids[i]}")
             else:
                 print(f"No ids were found that match the seq: {SEQ}")
         case 3:
@@ -47,14 +47,14 @@ while True:
             #list of all ids that user wants to get GC for 
             IDS = input("Enter id(s) to find GC percentage for: ").split()
             for i in range(len(IDS)):
-                print(f"GC percentage of id {i+1} ({seq.ids[i]}) is:", getGCpercentage(IDS[i])) 
+                print(f"GC percentage of id {i+1} ({IDS[i]}) is:", getGCpercentage(IDS[i]))
 
         case 5:
             ID = input("Enter id to find reverse compliment for: ")
             sequence = seq.DNA_SEQUENCES[ID]
-            print(f"Reverse comp of seq {{sequence}} is:", reverseComplement(ID)) 
+            print(f"Reverse comp of seq {sequence} is:", reverseComplement(ID))
         case 6:
-            ID = input("Enter id to find reverse compliment for: ")
+            ID = input("Enter id to find pattern for: ")
             pattern = input("Enter the pattern: ")
             print(f"Patterns found:", findPattern(ID, pattern))
         case 7:
@@ -82,6 +82,3 @@ while True:
             break
         case _:
             print("You cheeky!")
-
-
-

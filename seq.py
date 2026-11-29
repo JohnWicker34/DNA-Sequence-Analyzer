@@ -80,8 +80,6 @@ def makeNewDNA():
 def getGCpercentage(id):
     while id not in DNASequence.DNA_SEQUENCES:
         id = input("ID not found re-enter id: ")
-    if len(id) == 0:
-        raise ValueError("The length of the id can't be 0")
     GC = DNASequence.countBases["G"] + DNASequence.countBases["C"]
     return 100 * (GC / len(DNASequence.DNA_SEQUENCES[id]))
 
